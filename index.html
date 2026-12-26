@@ -452,8 +452,8 @@ document.addEventListener('visibilitychange',tick);
 }
 </script>
 <script>
-/* Alleen voor de webversie: scherm aan tijdens een blok, kleur van de statusbalk, offline en vanzelf bijwerken */
-{const VERSIE='d1ed51239fd8';let lock=null;
+/* Alleen voor de webversie: scherm aan tijdens een blok, kleur van de statusbalk, werkt offline en werkt zichzelf bij */
+{const VERSIE='a26bdd11bcba';let lock=null;
 const bezig=()=>{try{return !!JSON.parse(localStorage.getItem('pomo.timer')||'{}').run}catch{return false}};
 const wakker=async()=>{try{if(bezig()&&document.visibilityState==='visible'){if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}else if(lock){lock.release();lock=null}}catch{lock=null}};
 setInterval(wakker,3000);document.addEventListener('click',()=>setTimeout(wakker,50));
